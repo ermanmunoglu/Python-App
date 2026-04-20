@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Search Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">🔍 Web Search</h1>
+            <p class="subtitle">Free, Open-Source Web Search - No Data Storage</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search the web..." 
+                    autocomplete="off"
+                />
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            <div class="button-group">
+                <button id="refreshBtn" class="refresh-btn" title="Clear results and start new search">🔄 Refresh</button>
+                <button id="themeBtn" class="theme-btn" title="Toggle dark mode">🌙</button>
+            </div>
+        </section>
+
+        <!-- Status and Info -->
+        <div id="status" class="status"></div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section">
+            <div id="resultsList" class="results-list"></div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Searching...</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by DuckDuckGo API • <a href="/api/docs" target="_blank">API Docs</a> • <a href="https://github.com" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

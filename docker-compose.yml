@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  web-search-api:
+    build: .
+    container_name: web-search-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+    command: python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    networks:
+      - web-search-network
+
+  # Simple Nginx reverse proxy and frontend server (optional)
+  nginx:
+    image: nginx:alpine
+    container_name: web-search-frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web-search-api
+    networks:
+      - web-search-network
+
+networks:
+  web-search-network:
+    driver: bridge
